@@ -37,7 +37,7 @@ function postgresRepository(connectionString) {
       return result.rows;
     },
     async create({ title, done }) {
-                              const result = await pool.query(
+      const result = await pool.query(
         'INSERT INTO tasks(title, done) VALUES($1,$2) RETURNING id,title,done',
         [title, done],
       );
