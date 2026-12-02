@@ -1,24 +1,24 @@
 name: Auditoria programada
 
 on:
-    schedule:
-        - cron: '17 7 * * 1'
-          timezone: 'Europe/Madrid'
-    workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * 1'
+      timezone: 'Europe/Madrid'
+  workflow_dispatch:
 
 jobs:
-    audit:
-        runs-on: ubuntu-latest
-        timeout-minutes: 15
-        steps:
-            - name: Descargar el código
-              uses: actions/checkout@v4
-            - name: Instalar node
-              uses: actions/setup-node@v4
-              with:
-                  node-version-file: .nvmrc
-                  cache: npm
-            - name: Instalar dependencias
-              run: npm ci
-            - name: Ejecutar controles de seguridad
-              run: npm audit --audit-level=high
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+      - name: Instalar node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Ejecutar controles de seguridad
+        run: npm audit --audit-level=high
